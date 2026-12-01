@@ -15,47 +15,18 @@ const { values } = parseArgs({
 /* ************************ */
 
 const NUMBER_OF_MAXES = 3
-type Max = { theMaxNumber: number, count: number}
-const maxes = new Array<Max>(NUMBER_OF_MAXES).fill({ theMaxNumber: 0, count: 0 })
-
-console.log(maxes)
+const maxes = new Map<number, number>()
 
 const inputFile = values?.input ?? "01/input.txt"
 
 for await (const line of readLines(inputFile)) {
-  console.log('\n\ncurrent line: ', line);
-
   const currentNumber = Number(line)
-
-  maxes.sort((a, b) => a.theMaxNumber - b.theMaxNumber)
-
-  console.log('current maxes: ', maxes);
-  for (let index in maxes) {
-    const { theMaxNumber } = maxes[index] as Max
-
-    console.log('\tcurrent max: ', theMaxNumber, maxes[index]!.count);
-
-    const maxesIncludesCurrentNumber = maxes.findIndex(aMax => aMax.theMaxNumber === currentNumber) !== -1
-
-    if (currentNumber > theMaxNumber && !maxesIncludesCurrentNumber) {
-        console.log('\toverwriting: ', theMaxNumber, 'with: ', currentNumber);
-        maxes[index] = { theMaxNumber: currentNumber, count: 1 }
-        break
-    }
-
-    if (currentNumber === theMaxNumber) {
-        console.log('\tincrementing: ', theMaxNumber, 'from: ', maxes[index]!.count);
-        maxes[index]!.count++
-        break
-    }
-  }
+  maxes.set(currentNumber, (maxes.get(currentNumber) ?? 0) + 1)
 }
 
-console.log(maxes)
+const productOfMaxes = Array.from(maxes.entries())
+    .sort(([, countA], [, countB]) => countB - countA)
+    .slice(0, NUMBER_OF_MAXES)
+    .reduce((product, entry) => { const [id] = entry; return product * id }, 1)
 
-let total = 1;
-for (const { theMaxNumber } of maxes) {
-  total *= theMaxNumber;
-}
-
-console.log('product of max numbers: ', total)
+console.log(productOfMaxes)
