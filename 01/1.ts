@@ -25,7 +25,7 @@ for await (const line of readLines(inputFile)) {
 }
 
 const productOfMaxes = Array.from(maxes.entries())
-    .sort(([, countA], [, countB]) => countB - countA)
+    .sort(([, countA], [, countB]) => countA - countB)
     .slice(0, NUMBER_OF_MAXES)
     .reduce((product, entry) => { const [id] = entry; return product * id }, 1)
 
