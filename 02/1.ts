@@ -13,19 +13,25 @@ for await (const waypoints of readLines(inputFile)) {
     );
   }
 
-  function getDistanceBetween(currentWaypoint: string, nextWaypoint: string): number {
-      const neighbors = typesWithNeighbors.get(currentWaypoint)
-      return neighbors!.indexOf(nextWaypoint) + 1
+  function getDistanceBetween(
+    currentWaypoint: string,
+    nextWaypoint: string,
+  ): number {
+    const neighbors = typesWithNeighbors.get(currentWaypoint);
+    return neighbors!.indexOf(nextWaypoint) + 1;
   }
 
-  let distance = getDistanceBetween(WP_TYPES[0] as string, waypoints[0] as string);
+  let distance = getDistanceBetween(
+    WP_TYPES[0] as string,
+    waypoints[0] as string,
+  );
 
   for (let i = 0; i < waypoints!.length - 1; i++) {
-    const currentWaypoint = waypoints[i] as string
-    const nextWaypoint = waypoints[i + 1] as string
+    const currentWaypoint = waypoints[i] as string;
+    const nextWaypoint = waypoints[i + 1] as string;
 
     distance += getDistanceBetween(currentWaypoint, nextWaypoint);
   }
 
-  console.log("distance", `"${distance}"`);  
+  console.log("distance:", distance);
 }
