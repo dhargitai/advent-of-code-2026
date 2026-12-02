@@ -1,8 +1,13 @@
 import { getArg, readLines, shiftStartToEnd } from "lib";
 
-const inputFile = getArg("input", "02/input.txt");
+export async function solveFirst(
+  lines: AsyncIterable<string> | Iterable<string>,
+): Promise<number> {
+  let waypoints = "";
+  for await (const line of lines) {
+    waypoints = line;
+  }
 
-for await (const waypoints of readLines(inputFile)) {
   const WP_TYPES = "roygbv";
   const typesWithNeighbors = new Map<string, string>();
 
@@ -33,5 +38,10 @@ for await (const waypoints of readLines(inputFile)) {
     distance += getDistanceBetween(currentWaypoint, nextWaypoint);
   }
 
-  console.log("distance:", distance);
+  return distance;
+}
+
+if (import.meta.main) {
+  const inputFile = getArg("input", "02/input.txt");
+  console.log("distance:", await solveFirst(readLines(inputFile)));
 }
