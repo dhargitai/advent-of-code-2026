@@ -5,9 +5,7 @@ export async function solveFirst(
 ): Promise<number> {
   const forest: Array<Array<number>> = [];
 
-  let numberOfColumns;
   for await (const line of lines) {
-    numberOfColumns = line.length;
     forest.push([...line.matchAll(/#/g)].map((match) => match.index));
   }
 
