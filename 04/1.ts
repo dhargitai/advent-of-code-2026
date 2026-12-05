@@ -14,16 +14,11 @@ export async function solveFirst(
       sumOfInstructions += 1;
       continue;
     }
-
-    for (let i = chars.length; i < line.length; i++) {
+    
+    for (let i = chars.length; i <= line.length; i++) {
       const linePrefix = line.slice(0, i);
       if (linePrefix.includes("?")) {
-        const possibleLetters = Array.from(
-          new Set(chars).difference(
-            new Set([...linePrefix.matchAll(/[^?]/g)].map((match) => match[0])),
-          ),
-        );
-
+        const possibleLetters = [...chars];
         const variations = generateVariations(linePrefix, possibleLetters);
 
         let foundMatching = false;
