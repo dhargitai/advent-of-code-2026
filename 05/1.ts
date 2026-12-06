@@ -7,7 +7,7 @@ import {
   OctOperation,
   ReplaceOperation,
   TreeNode,
-} from "./lib.05";
+} from "./lib.05.1";
 
 export async function solveFirst(
   lines: AsyncIterable<string> | Iterable<string>,
