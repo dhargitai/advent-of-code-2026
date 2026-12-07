@@ -47,7 +47,6 @@ export class Graph<T> implements GraphInterface<T> {
     let currentLevel = 0;
     const visited = new Set<T>();
     const result: Set<{ node: T; distance: number }> = new Set();
-    result.add({ node: startingNode, distance: currentLevel });
 
     const queue: T[] = [startingNode];
     visited.add(startingNode);
@@ -74,5 +73,45 @@ export class Graph<T> implements GraphInterface<T> {
     }
 
     return result;
+  }
+
+  breadthFirstTraverse(
+    startingNode: T,
+    callback: (node: T, distance: number, neighbors: Set<T>) => void,
+    level?: number,
+  ): void {
+    if (!this.adjacencyList.has(startingNode)) {
+      throw new Error(
+        `This given node is not part of this graph: ${startingNode}`,
+      );
+    }
+
+    let currentLevel = 0;
+    const visited = new Set<T>();
+    callback(startingNode, currentLevel, this.getNeighbors(startingNode));
+
+    const queue: T[] = [startingNode];
+    visited.add(startingNode);
+
+    while (queue.length > 0) {
+      if (level !== undefined && currentLevel > level) break;
+
+      const currentLevelSize = queue.length;
+
+      for (let i = 0; i < currentLevelSize; i++) {
+        const current = queue.shift()!;
+
+        callback(current, currentLevel, this.getNeighbors(current));
+
+        for (const neighbor of this.getNeighbors(current)!) {
+          if (!visited.has(neighbor)) {
+            visited.add(neighbor);
+            queue.push(neighbor);
+          }
+        }
+      }
+
+      currentLevel++;
+    }
   }
 }
