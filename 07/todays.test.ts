@@ -14,8 +14,8 @@ describe(`day ${currentDay} – part 1`, () => {
 });
 
 describe(`day ${currentDay} – part 2`, () => {
-  const cases = casesFromFiles("examples/2-example*-for-*.txt", import.meta.dir);
-  test.each(cases)("%s → %d", async (file, expected) => {
-    expect(await solveSecond(readLines(fixture(file)))).toBe(expected);
+  const cases = casesFromFilesWithStringOutput("examples/2-example*-for-*.txt", import.meta.dir);
+  test.each(cases)("%s → %s", async (file, expected) => {
+    expect(await solveSecond(readLines(fixture(file)))).toBe(expected!);
   });
 });
