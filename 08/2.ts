@@ -2,11 +2,11 @@ import { getArg, readLines } from "lib";
 
 export async function solveSecond(
   lines: AsyncIterable<string> | Iterable<string>,
-): Promise<number> {
+): Promise<string> {
   for await (const line of lines) {
   }
 
-  return -1;
+  return '';
 }
 
 if (import.meta.main) {
