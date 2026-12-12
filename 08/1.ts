@@ -1,4 +1,5 @@
 import { getArg, readLines } from "lib";
+import { reverse } from "./08.lib";
 
 export async function solveFirst(
   lines: AsyncIterable<string> | Iterable<string>,
@@ -10,10 +11,6 @@ export async function solveFirst(
     if (line.includes('Seed: ')) seed = line.split('Seed: ')[1]!
     if (line.includes('Password start: ')) passwordStart = Number(line.split('Password start: ')[1]!)
     if (line.includes('Password length: ')) passwordLength = Number(line.split('Password length: ')[1]!)
-  }
-
-  function reverse(s: string): string {
-    return [...s].reverse().join('')
   }
 
   let pass = seed
